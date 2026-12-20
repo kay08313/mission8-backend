@@ -34,8 +34,8 @@ app.get("/recipes", async (req, res) => {
     const result = await pool.query(query);
     res.json(result.rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Database error' });
+    console.error("Error in /recipes:", err);
+    res.status(500).json({ error: err.message });
   }
 });
 
