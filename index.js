@@ -25,7 +25,13 @@ app.get("/", (req, res) => {
 
 app.get("/recipes", async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM kitchenbase_recipe');
+    const query = `
+      SELECT r.*, u.user_name, c.categories AS category_name
+      FROM kitchenbase_recipe r
+      JOIN kitchenbase_user u ON r.user_id = u.id
+      JOIN kitchenbase_categories c ON r.category_id = c.id
+    `;
+    const result = await pool.query(query);
     res.json(result.rows);
   } catch (err) {
     console.error(err);
