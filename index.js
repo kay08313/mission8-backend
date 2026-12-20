@@ -105,13 +105,21 @@ app.get('/recipes/:id', async (req, res) => {
   }
 });
 
-app.get('/users/login', async (req, res) => {
+app.post('/users/login', async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) return res.status(400).json({ error: 'Missing email or password' });
+
   try {
-    const result = await pool.query('SELECT * FROM kitchenbase_user WHERE login = true LIMIT 1');
+    const result = await pool.query(
+      `SELECT id, user_name, email FROM kitchenbase_user WHERE email = $1 AND user_password = $2`,
+      [email, password]
+    );
+
     if (result.rows.length === 0) {
-      return res.status(404).json({ error: 'No logged-in user found' });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
-    res.json(result.rows[0]);
+
+    res.json(result.rows[0]); // send back user info without password
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Database error' });
