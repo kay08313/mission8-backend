@@ -5,6 +5,11 @@ app.use(express.json());
 require('dotenv').config();
 console.log(process.env.DATABASE_URL)
 
+const cors = require('cors');
+app.use(cors({
+  origin: 'https://mission8-frontend-production.up.railway.app'
+}));
+
 const port = process.env.PORT || 3000
 
 const { Pool } = require('pg');
