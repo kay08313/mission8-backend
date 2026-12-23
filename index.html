@@ -3,50 +3,32 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Recipe API Endpoints</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 2rem;
-            background: #f9f9f9;
-        }
-
-        h1 {
-            color: #333;
-        }
-
-        ul {
-            max-width: 600px;
-        }
-
-        li {
-            margin-bottom: 1em;
-        }
-
-        code {
-            background: #eee;
-            padding: 0.2em 0.4em;
-            border-radius: 3px;
-        }
-    </style>
+    <title>Foodini API Endpoints</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <h1>Recipe API Endpoints</h1>
-    <ul>
-        <li><code>GET /recipes</code>: returns all recipes joined with user and category info.</li>
-        <li><code>POST /recipes</code>: adds a new recipe; requires name, ingredients, instructions, user_id,
-            category_id.</li>
-        <li><code>GET /recipes/:id</code>: returns one recipe by ID, joined with user and category.</li>
-        <li><code>GET /users</code>: lists all users.</li>
-        <li><code>POST /users</code>: creates a user; requires name, password, login flag, and email.</li>
-        <li><code>POST /users/login</code>: checks email & password, returns user info if valid.</li>
-        <li><code>GET /categories</code>: lists all recipe categories.</li>
-        <li><code>GET /</code>: serves this index.html file.</li>
-    </ul>
-    <p>Uses PostgreSQL database with SSL via <code>.env</code> connection string. CORS allows requests only from a
-        specific frontend URL.</p>
-    <p>Server listens on port <code>process.env.PORT</code> or 3000 with JSON error responses.</p>
+    <div class="container">
+        <h1>Foodini API Endpoints</h1>
+        <ul>
+            <li><code>GET /</code>: serves this index.html file.</li>
+            <li><code>GET /recipes</code>: returns all recipes joined with user and category info.</li>
+            <li><code>POST /recipes</code>: adds a new recipe; requires name, ingredients, instructions, user_id,
+                category_id.</li>
+            <li><code>GET /recipes/:id</code>: returns one recipe by ID, joined with user and category.</li>
+            <li><code>GET /users</code>: lists all users.</li>
+            <li><code>POST /users</code>: creates a user; requires name, password, login flag, and email.</li>
+            <li><code>POST /users/login</code>: checks email & password, returns user info if valid.</li>
+            <li><code>GET /categories</code>: lists all recipe categories.</li>
+        </ul>
+        <p>Uses PostgreSQL database with SSL via <code>.env</code> connection string. CORS allows requests only from a
+            specific frontend URL.</p>
+        <p>Server listens on port <code>process.env.PORT</code> or 3000 with JSON error responses.</p>
+
+        <p class="footer-note">Go to home page to test the website: <a
+                href="https://mission8-frontend-production.up.railway.app" target="_blank"
+                rel="noopener noreferrer">mission8-frontend-production.up.railway.app</a></p>
+    </div>
 </body>
 
 </html>
